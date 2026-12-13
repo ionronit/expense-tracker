@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense tracker</title>
+  <meta name="description" content="Log expenses, see your total and where the money goes by category. Saved in your browser.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#edf1ef">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#expense-form">Skip to the expense form</a>
+
+  <header class="site-header">
+    <div>
+      <h1>Expense tracker</h1>
+      <p class="hint">Everything is saved in this browser only.</p>
+    </div>
+    <div class="currency">
+      <label for="currency">Currency</label>
+      <select id="currency" aria-describedby="currency-hint"></select>
+      <p class="hint" id="currency-hint">Display only. Amounts are not converted.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel total-panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Total spent</h2>
+      <p class="total" id="total">0.00</p>
+      <p class="hint" id="total-count">No expenses yet</p>
+      <div id="category-bar" class="category-bar" role="img" aria-label="No spending yet" hidden></div>
+    </section>
+
+    <section class="panel form-panel" id="form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add expense</h2>
+      <form id="expense-form" novalidate>
+        <div class="field">
+          <label for="amount">Amount <span class="unit" id="amount-unit"></span></label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amount-error">
+          <p class="error" id="amount-error"></p>
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" maxlength="60" autocomplete="off" placeholder="Lunch with Sam" aria-describedby="description-error">
+          <p class="error" id="description-error"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" aria-describedby="category-error"></select>
+            <p class="error" id="category-error"></p>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" aria-describedby="date-error">
+            <p class="error" id="date-error"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Add expense</button>
+          <button type="button" class="btn btn-quiet" id="cancel-btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel categories" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Spending by category</h2>
+      <p id="summary-empty" class="empty">Add an expense to see where your money goes.</p>
+      <ul id="category-list" class="category-list"></ul>
+    </section>
+
+    <section class="panel history" aria-labelledby="history-heading">
+      <h2 id="history-heading" tabindex="-1">Transactions</h2>
+      <div id="history-empty" class="empty-state">
+        <p class="empty">No expenses yet. Your transactions will show up here, newest first.</p>
+        <button type="button" class="btn btn-quiet" id="empty-add">Add your first expense</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
